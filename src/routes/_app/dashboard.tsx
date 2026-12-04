@@ -4,7 +4,6 @@ import { ArrowUpRight, ChevronLeft, ChevronRight, LayoutGrid, List, Plug, Search
 import { DOMAINS, USER } from "@/lib/bankx-data";
 import type { Domain } from "@/lib/bankx-data";
 import { Pathways } from "@/components/bankx/Pathways";
-import { Icon3D } from "@/components/bankx/Icon3D";
 import { PageHeader } from "@/components/bankx/Shell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -57,7 +56,7 @@ function Dashboard() {
         aria-label="Domain search and view"
       >
         <div className="relative min-w-0 flex-1">
-          <Icon3D icon={Search} size="xs" tone="neutral" className="absolute left-2.5 top-1/2 -translate-y-1/2" />
+          <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             value={query}
             onChange={(event) => {
@@ -83,7 +82,7 @@ function Dashboard() {
             }}
             aria-pressed={view === "map"}
           >
-            <Icon3D icon={LayoutGrid} size="xs" tone={view === "map" ? "primary" : "neutral"} className="size-5" glyphClassName="size-3" /> Tiles
+            <LayoutGrid className="size-4" /> Tiles
           </Button>
           <Button
             type="button"
@@ -94,7 +93,7 @@ function Dashboard() {
             }}
             aria-pressed={view === "list"}
           >
-            <Icon3D icon={List} size="xs" tone={view === "list" ? "primary" : "neutral"} className="size-5" glyphClassName="size-3" /> List
+            <List className="size-4" /> List
           </Button>
         </div>
       </section>
@@ -126,7 +125,7 @@ function Dashboard() {
                 key={domain.id}
                 className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 border-b border-border px-4 py-3 last:border-0 sm:grid-cols-[auto_minmax(0,1fr)_auto]"
               >
-                <Icon3D icon={domain.icon} size="lg" tone="primarySoft" />
+                <domain.icon className="size-7 text-primary" />
                 <div className="min-w-0">
                   <p className="font-medium">{domain.name}</p>
                   <div className="mt-2 flex flex-wrap gap-2">
@@ -151,7 +150,7 @@ function SubdomainChip({ subdomain }: { subdomain: Domain["subdomains"][number] 
     "inline-flex max-w-full items-center gap-1.5 rounded-md border border-border bg-muted px-2 py-1 text-xs font-medium text-foreground transition hover:border-primary/60 hover:bg-primary/10 hover:text-primary";
   const inner = (
     <>
-      <Icon3D icon={subdomain.icon} size="xs" tone="primarySoft" className="size-5" glyphClassName="size-3" />
+      <subdomain.icon className="size-4 shrink-0 text-primary" />
       <span className="truncate">{subdomain.name}</span>
       {subdomain.to !== undefined && <ArrowUpRight className="size-3.5 shrink-0" />}
     </>
@@ -190,7 +189,9 @@ function DomainTile({ domain }: { domain: Domain }) {
       aria-label={domain.name}
       className="flex h-full min-h-28 flex-col rounded-xl border border-border bg-linear-to-b from-card to-muted/40 p-3 shadow-[0_1px_0_0_rgb(255_255_255/0.6)_inset,0_6px_14px_-6px_rgb(0_0_0/0.25)] transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_1px_0_0_rgb(255_255_255/0.6)_inset,0_10px_20px_-8px_rgb(0_0_0/0.3)]"
     >
-      <Icon3D icon={domain.icon} size="md" tone="primary" />
+      <span className="flex size-9 items-center justify-center rounded-lg bg-muted shadow-[inset_0_1px_2px_rgb(0_0_0/0.12)]">
+        <domain.icon className="size-5 text-primary" />
+      </span>
       <h3 className="mt-2 text-sm font-semibold">{domain.name}</h3>
       <p className="mt-0.5 line-clamp-2 text-[11px] text-muted-foreground">{domain.description}</p>
       {domain.subdomains.length > 0 && (

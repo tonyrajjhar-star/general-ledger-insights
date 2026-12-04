@@ -13,7 +13,6 @@ import {
 } from "lucide-react";
 import { RECENT_APPS, SUGGESTED_QUESTIONS } from "@/lib/bankx-data";
 import { Pathways } from "@/components/bankx/Pathways";
-import { Icon3D } from "@/components/bankx/Icon3D";
 import { PageHeader } from "@/components/bankx/Shell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -181,7 +180,9 @@ function Discover() {
                     selected && "border-primary bg-primary/5",
                   )}
                 >
-                  <Icon3D icon={app.icon} size="lg" tone="primary" />
+                  <span className="flex size-10 items-center justify-center rounded-lg bg-muted">
+                    <app.icon className="size-6! text-primary" />
+                  </span>
                   <span className="mt-2 line-clamp-2 text-[13px] font-semibold text-foreground">
                     {app.name}
                   </span>
@@ -201,7 +202,7 @@ function Discover() {
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="flex items-center gap-2 font-display text-lg font-semibold">
-            <Icon3D icon={Sparkles} size="xs" tone="primarySoft" /> Ask a Question
+            <Sparkles className="size-4 text-primary" /> Ask a Question
           </h2>
         </div>
         <form
@@ -275,7 +276,7 @@ function Discover() {
       <section className="mt-6" aria-live="polite">
         {status === "idle" && (
           <div className="flex items-center gap-3 rounded-lg border border-dashed border-border p-5 text-sm text-muted-foreground">
-            <Icon3D icon={MessageSquareText} size="sm" tone="neutral" /> Your integrated summary will appear
+            <MessageSquareText className="size-5 shrink-0" /> Your integrated summary will appear
             here.
           </div>
         )}
@@ -290,7 +291,9 @@ function Discover() {
           <section aria-label="Integrated Summary">
             <article className="rounded-xl border border-border border-l-4 border-l-primary bg-card p-5 shadow-sm">
               <div className="flex flex-wrap items-center gap-3">
-                <Icon3D icon={Sparkles} size="sm" tone="primary" />
+                <span className="flex size-8 items-center justify-center rounded-lg bg-primary/10">
+                  <Sparkles className="size-4 text-primary" />
+                </span>
                 <h2 className="text-sm font-bold uppercase tracking-wide">Integrated Summary</h2>
                 <div className="ml-auto flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase">
                   <span className="rounded-full bg-muted px-3 py-1">AI Insight</span>
@@ -342,18 +345,13 @@ function Discover() {
                         key={`${item.source}-${item.reference}`}
                         className="flex gap-2 rounded-lg border border-border p-3 text-sm"
                       >
-                        <Icon3D
-                          icon={
-                            item.source === "GitHub"
-                              ? GitBranch
-                              : item.source === "ServiceNow"
-                                ? Ticket
-                                : Database
-                          }
-                          size="xs"
-                          tone="primarySoft"
-                          className="mt-0.5"
-                        />
+                        {item.source === "GitHub" ? (
+                          <GitBranch className="mt-0.5 size-4 shrink-0 text-primary" />
+                        ) : item.source === "ServiceNow" ? (
+                          <Ticket className="mt-0.5 size-4 shrink-0 text-primary" />
+                        ) : (
+                          <Database className="mt-0.5 size-4 shrink-0 text-primary" />
+                        )}
                         <span className="min-w-0">
                           <span className="block font-medium">{item.source}</span>
                           <span className="block break-words text-xs text-muted-foreground">
@@ -369,7 +367,7 @@ function Discover() {
 
             <section className="border-t border-border py-5" aria-label="Question chat">
               <h3 className="flex items-center gap-2 text-sm font-semibold">
-                <Icon3D icon={MessageSquareText} size="xs" tone="primarySoft" /> Conversation
+                <MessageSquareText className="size-4 text-primary" /> Conversation
               </h3>
               <ol role="log" aria-live="polite" className="mt-4 space-y-3">
                 {history.map((entry, index) => (

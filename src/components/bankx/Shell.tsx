@@ -21,7 +21,6 @@ import {
   Boxes,
 } from "lucide-react";
 import { Logo } from "./Logo";
-import { Icon3D } from "./Icon3D";
 import { USER, DOMAINS, RECENT_APPS, FOCUS_AREAS } from "@/lib/bankx-data";
 import {
   CommandDialog,
@@ -102,7 +101,7 @@ function Notifications() {
         aria-label="Notifications"
         className="relative flex size-10 items-center justify-center rounded-xl hover:bg-muted"
       >
-        <Icon3D icon={Bell} size="sm" tone="primarySoft" />
+        <Bell className="size-[18px]" />
         <span className="absolute right-2 top-2 size-2 rounded-full bg-accent" />
       </PopoverTrigger>
       <PopoverContent align="end" className="w-80 p-0">
@@ -125,7 +124,7 @@ function Help() {
         aria-label="Help and guidance"
         className="flex size-10 items-center justify-center rounded-xl hover:bg-muted"
       >
-        <Icon3D icon={CircleHelp} size="sm" tone="primarySoft" />
+        <CircleHelp className="size-[18px]" />
       </PopoverTrigger>
       <PopoverContent align="end" className="w-80 space-y-3 text-sm">
         <p className="font-semibold">Guidance</p>
@@ -207,7 +206,7 @@ function GlobalSearch({
                 go("/dashboard");
               }}
             >
-              <Icon3D icon={d.icon} size="xs" tone="primarySoft" /> {d.name}
+              <d.icon className="size-4" /> {d.name}
             </CommandItem>
           ))}
         </CommandGroup>
@@ -219,7 +218,7 @@ function GlobalSearch({
                 go(s.to ?? "/dashboard");
               }}
             >
-              <Icon3D icon={Layers} size="xs" tone="primarySoft" /> {s.name}
+              <Layers className="size-4" /> {s.name}
               <span className="ml-auto text-xs text-muted-foreground">{s.domain}</span>
             </CommandItem>
           ))}
@@ -232,7 +231,7 @@ function GlobalSearch({
                 go("/discover");
               }}
             >
-              <Icon3D icon={AppWindow} size="xs" tone="primarySoft" /> {a.name}
+              <AppWindow className="size-4" /> {a.name}
               <span className="ml-auto font-mono text-xs text-muted-foreground">{a.code}</span>
             </CommandItem>
           ))}
@@ -245,7 +244,7 @@ function GlobalSearch({
                 go("/meridian");
               }}
             >
-              <Icon3D icon={Boxes} size="xs" tone="primarySoft" /> {m}
+              <Boxes className="size-4" /> {m}
             </CommandItem>
           ))}
         </CommandGroup>
@@ -257,7 +256,7 @@ function GlobalSearch({
                 go("/meridian");
               }}
             >
-              <Icon3D icon={BookOpen} size="xs" tone="primarySoft" /> {k}
+              <BookOpen className="size-4" /> {k}
             </CommandItem>
           ))}
         </CommandGroup>
@@ -269,7 +268,7 @@ function GlobalSearch({
                 go("/dashboard");
               }}
             >
-              <Icon3D icon={FileSearch} size="xs" tone="primarySoft" /> {s.name}
+              <FileSearch className="size-4" /> {s.name}
             </CommandItem>
           ))}
         </CommandGroup>

@@ -3,7 +3,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, Filter, Network } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Icon3D } from "@/components/bankx/Icon3D";
 
 export const Route = createFileRoute("/_app/discover_/gl-posting_/graph")({
   head: () => ({
@@ -49,7 +48,9 @@ function GraphPage() {
     <div className="mx-auto max-w-[1400px] space-y-4">
       <header className="flex items-center justify-between rounded-lg border border-border bg-card p-4">
         <h1 className="flex items-center gap-3 font-display text-xl font-semibold">
-          <Icon3D icon={Network} size="md" tone="primary" />
+          <span className="flex size-10 items-center justify-center rounded-lg bg-muted">
+            <Network className="size-5 text-primary" />
+          </span>
           Graph
         </h1>
         <Link
@@ -64,7 +65,7 @@ function GraphPage() {
         <aside className="rounded-lg border border-border bg-card p-4">
           <div className="mb-3 flex items-center justify-between gap-2 border-b border-border pb-3">
             <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider">
-              <Icon3D icon={Filter} size="xs" tone="primarySoft" /> Relationship filters
+              <Filter className="size-4 text-primary" /> Relationship filters
             </span>
             <div className="flex gap-1">
               <Button size="sm" variant="outline" onClick={() => { setOn(FILTERS); }}>
