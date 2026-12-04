@@ -51,38 +51,13 @@ const RELATIONSHIPS = [{ label: "error", count: 0 }];
 function GlPostingOverview() {
   const [section, setSection] = useState("overview");
   return (
-    <div className="mx-auto grid max-w-[1400px] gap-6 lg:grid-cols-[220px_minmax(0,1fr)]">
-      <aside className="space-y-4">
-        <Link
-          to="/discover"
-          className="flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
-        >
-          <ArrowLeft className="size-4" /> Back to search
-        </Link>
-        <nav className="space-y-1 border-t border-border pt-4" aria-label="Application sections">
-          {SECTIONS.map((s) => (
-            <button
-              key={s.id}
-              type="button"
-              onClick={() => {
-                setSection(s.id);
-              }}
-              className={cn(
-                "flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors",
-                section === s.id
-                  ? "bg-primary/10 font-semibold text-primary"
-                  : "text-muted-foreground hover:bg-muted",
-              )}
-            >
-              <span className="flex size-8 items-center justify-center rounded-md bg-muted">
-                <s.icon className="size-4 text-primary" />
-              </span>
-              {s.label}
-            </button>
-          ))}
-        </nav>
-      </aside>
-
+    <div className="mx-auto max-w-[1400px] space-y-6">
+      <Link
+        to="/discover"
+        className="flex w-fit items-center gap-2 text-sm font-semibold text-primary hover:underline"
+      >
+        <ArrowLeft className="size-4" /> Back to search
+      </Link>
       <div className="min-w-0 space-y-6">
         <header className="rounded-lg border border-border bg-card p-5">
           <nav
@@ -109,6 +84,28 @@ function GlPostingOverview() {
             </div>
           </div>
         </header>
+        <nav className="flex flex-wrap gap-2" aria-label="Application sections">
+          {SECTIONS.map((s) => (
+            <button
+              key={s.id}
+              type="button"
+              onClick={() => {
+                setSection(s.id);
+              }}
+              className={cn(
+                "flex items-center gap-3 rounded-lg border px-4 py-2 text-sm transition-colors",
+                section === s.id
+                  ? "border-primary/30 bg-primary/10 font-semibold text-primary"
+                  : "border-border bg-card text-muted-foreground hover:bg-muted",
+              )}
+            >
+              <span className="flex size-10 items-center justify-center rounded-md bg-muted">
+                <s.icon className="size-5 text-primary" />
+              </span>
+              {s.label}
+            </button>
+          ))}
+        </nav>
 
         <div className="grid gap-4 md:grid-cols-3">
           <Card icon={ListTree} title="Paragraphs · click to open source">
