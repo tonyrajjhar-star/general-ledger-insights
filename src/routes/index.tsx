@@ -2,6 +2,7 @@ import { useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Eye, EyeOff, Loader2, Lock, Mail, Network } from "lucide-react";
 import { Logo } from "@/components/bankx/Logo";
+import { Icon3D } from "@/components/bankx/Icon3D";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
@@ -121,7 +122,7 @@ function Login() {
           <Logo inverse />
           <div className="max-w-xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
-              <Network className="size-3.5" /> Banking intelligence
+              <Icon3D icon={Network} size="xs" tone="primary" /> Banking intelligence
             </span>
             <h1 className="mt-6 font-display text-4xl font-semibold leading-[1.12] xl:text-5xl 2xl:text-6xl">
               <span className="block whitespace-nowrap">
@@ -155,7 +156,7 @@ function Login() {
             <div className="space-y-2">
               <Label htmlFor="email">Username or work email</Label>
               <div className="relative">
-                <Mail className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+                <Icon3D icon={Mail} size="xs" tone="neutral" className="absolute left-2.5 top-1/2 -translate-y-1/2" />
                 <Input
                   id="email"
                   value={email}
@@ -183,7 +184,7 @@ function Login() {
                 </Button>
               </div>
               <div className="relative">
-                <Lock className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+                <Icon3D icon={Lock} size="xs" tone="neutral" className="absolute left-2.5 top-1/2 -translate-y-1/2" />
                 <Input
                   id="password"
                   type={showPassword ? "text" : "password"}

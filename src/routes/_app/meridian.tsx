@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { FOCUS_AREAS, WHY_CRITICAL, USER } from "@/lib/bankx-data";
 import { useApp } from "@/components/bankx/app-context";
+import { Icon3D } from "@/components/bankx/Icon3D";
 import { PageHeader } from "@/components/bankx/Shell";
 import { HealthTrend, ArchitectureMap } from "@/components/bankx/MeridianVisuals";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
@@ -54,7 +55,7 @@ function Meridian() {
     <div className="mx-auto max-w-[1500px]">
       <PageHeader
         crumbs={[{ label: "Explore the Bank", to: "/dashboard" }, { label: "Retail Banking", to: "/dashboard" }, { label: "Meridian" }]}
-        title={<span className="flex items-center gap-2"><span className="flex size-8 items-center justify-center rounded-xl bg-signal text-primary-foreground"><Globe2 className="size-4" /></span>Meridian</span>}
+        title={<span className="flex items-center gap-2"><Icon3D icon={Globe2} size="sm" tone="primary" />Meridian</span>}
         titleClassName="text-[15px] md:text-[19px]"
         description="Retail banking core — application intelligence across health, business, technology and modernisation."
       />
@@ -68,7 +69,7 @@ function Meridian() {
             <div className="glass flex flex-col items-center gap-1 rounded-2xl p-2">
               <button onClick={() => setRailOpen(true)} aria-label="Expand application menu" title="Expand menu"
                 className="flex size-10 items-center justify-center rounded-xl text-muted-foreground hover:bg-muted/50 hover:text-foreground">
-                <PanelLeftOpen className="size-5" />
+                <Icon3D icon={PanelLeftOpen} size="sm" tone="neutral" />
               </button>
               <span className="my-1 h-px w-8 bg-border" />
               {FOCUS_AREAS.map((a) => {
@@ -76,7 +77,7 @@ function Meridian() {
                 return (
                   <button key={a.id} onClick={() => { setArea(a.id); setSub(a.subsections[0] ?? ""); }} aria-label={a.name} title={a.name}
                     className={cn("flex size-10 items-center justify-center rounded-xl", a.id === area ? "bg-primary/15 text-primary" : "text-muted-foreground hover:bg-muted/50 hover:text-foreground")}>
-                    <Icon className="size-5" />
+                    <Icon3D icon={Icon} size="sm" tone={a.id === area ? "primary" : "neutral"} />
                   </button>
                 );
               })}
@@ -93,11 +94,11 @@ function Meridian() {
               </span>
               <button onClick={() => setRailOpen(false)} aria-label="Collapse application menu" title="Collapse menu"
                 className="flex size-8 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted/50 hover:text-foreground">
-                <PanelLeftClose className="size-4" />
+                <Icon3D icon={PanelLeftClose} size="xs" tone="neutral" className="size-5" glyphClassName="size-3" />
               </button>
             </div>
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+              <Icon3D icon={Search} size="xs" tone="neutral" className="absolute left-2.5 top-1/2 -translate-y-1/2" />
               <input value={find} onChange={(e) => setFind(e.target.value)} placeholder="Search within Meridian" aria-label="Search within Meridian"
                 className="h-10 w-full rounded-xl border border-border bg-background/60 pl-9 pr-3 text-sm outline-hidden focus:border-primary/60" />
             </div>
@@ -117,7 +118,7 @@ function Meridian() {
                 return (
                   <Collapsible key={a.id} open={a.id === area} onOpenChange={(o) => { if (o) { setArea(a.id); setSub(a.subsections[0] ?? ""); } }}>
                     <CollapsibleTrigger className={cn("flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm", a.id === area ? "text-foreground" : "text-muted-foreground hover:text-foreground")}>
-                      <Icon className="size-4" /> <span className="flex-1 truncate text-left">{a.name}</span>
+                      <Icon3D icon={Icon} size="xs" tone={a.id === area ? "primary" : "neutral"} /> <span className="flex-1 truncate text-left">{a.name}</span>
                       <span aria-label={`${a.subsections.length} sub-menus`} className={cn("inline-flex min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-semibold", a.id === area ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground")}>{a.subsections.length}</span>
                       <ChevronDown className={cn("size-4 transition", a.id === area && "rotate-180")} />
                     </CollapsibleTrigger>
@@ -223,7 +224,7 @@ function SectionContent({ area, areaName, sub, isFollowing, onFollow }: { area: 
           )}
 
           <section>
-            <h3 className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground"><Lightbulb className="size-3.5 text-accent" /> Key insights</h3>
+            <h3 className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground"><Icon3D icon={Lightbulb} size="xs" tone="accentSoft" className="size-5" glyphClassName="size-3" /> Key insights</h3>
             <ul className="mt-4 space-y-3 text-[15px] leading-relaxed">
               <li className="border-l-2 border-primary pl-4">Settlement-to-ledger flow depends on a single batch file hand-off (SETLFILE).</li>
               <li className="border-l-2 border-primary pl-4">Tier 1 services carry the highest weight in the index; one capped service lowers the whole application.</li>
@@ -247,22 +248,22 @@ function SectionContent({ area, areaName, sub, isFollowing, onFollow }: { area: 
 
         <aside className="grid gap-6 sm:grid-cols-2 2xl:block 2xl:space-y-6">
           <div className="rounded-2xl border border-border p-4">
-            <h4 className="flex items-center gap-2 text-sm font-semibold"><FileText className="size-4 text-primary" /> Evidence & provenance</h4>
+            <h4 className="flex items-center gap-2 text-sm font-semibold"><Icon3D icon={FileText} size="xs" tone="primarySoft" /> Evidence & provenance</h4>
             <ul className="mt-3 space-y-2 text-sm">
               {[{ i: Github, l: "GitHub", d: "meridian/* · 4 repos" }, { i: Activity, l: "APM", d: "settlement-core SLO" }, { i: Ticket, l: "ServiceNow", d: "5 SEV1/SEV2 · 90 days" }, { i: Database, l: "CMDB", d: "6 configuration items" }].map((e) => (
-                <li key={e.l} className="flex items-center gap-3"><e.i className="size-4 shrink-0 text-muted-foreground" /><span className="min-w-0"><span className="block">{e.l}</span><span className="block truncate text-xs text-muted-foreground">{e.d}</span></span></li>
+                <li key={e.l} className="flex items-center gap-3"><Icon3D icon={e.i} size="xs" tone="neutral" /><span className="min-w-0"><span className="block">{e.l}</span><span className="block truncate text-xs text-muted-foreground">{e.d}</span></span></li>
               ))}
             </ul>
-            <p className="mt-4 flex items-center gap-1.5 border-t border-border pt-3 text-xs text-muted-foreground"><Clock className="size-3.5" /> Last updated today, 09:40</p>
+            <p className="mt-4 flex items-center gap-1.5 border-t border-border pt-3 text-xs text-muted-foreground"><Icon3D icon={Clock} size="xs" tone="neutral" className="size-5" glyphClassName="size-3" /> Last updated today, 09:40</p>
           </div>
           <div className="rounded-2xl border border-border p-4">
-            <h4 className="flex items-center gap-2 text-sm font-semibold"><Boxes className="size-4 text-primary" /> Related applications</h4>
+            <h4 className="flex items-center gap-2 text-sm font-semibold"><Icon3D icon={Boxes} size="xs" tone="primarySoft" /> Related applications</h4>
             <div className="mt-3 flex flex-wrap gap-2">
               {["GLPOST01", "TRDSETL1", "TROR01", "INPOSTT2", "TAXCALC"].map((c) => <span key={c} className="rounded-lg border border-border px-2 py-1 font-mono text-xs">{c}</span>)}
             </div>
           </div>
           <div className="rounded-2xl border border-border p-4">
-            <h4 className="flex items-center gap-2 text-sm font-semibold"><Link2 className="size-4 text-primary" /> Related knowledge</h4>
+            <h4 className="flex items-center gap-2 text-sm font-semibold"><Icon3D icon={Link2} size="xs" tone="primarySoft" /> Related knowledge</h4>
             <ul className="mt-3 space-y-2 text-sm">
               <li><Link to="/discover" className="hover:text-primary">Settlement entries to the ledger</Link></li>
               <li><Link to="/discover" className="hover:text-primary">How the health index is calculated</Link></li>

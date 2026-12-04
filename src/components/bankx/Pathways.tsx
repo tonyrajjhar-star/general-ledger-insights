@@ -2,6 +2,7 @@ import type { ReactElement } from "react";
 import { Link } from "@tanstack/react-router";
 import { Compass, Sparkles, Star, History, Lock } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Icon3D } from "./Icon3D";
 
 const PATHS = [
   {
@@ -29,16 +30,7 @@ export function Pathways({ active }: { active: "explore" | "discover" }): ReactE
         const on = p.id === active;
         const inner = (
           <>
-            <span
-              className={cn(
-                "flex size-7 shrink-0 items-center justify-center rounded-lg border",
-                on
-                  ? "border-primary-foreground/30 bg-primary-foreground/20 text-primary-foreground"
-                  : "border-primary/20 bg-primary/10 text-primary",
-              )}
-            >
-              <p.icon className="size-3.5" />
-            </span>
+            <Icon3D icon={p.icon} size="sm" tone={on ? "onPrimary" : "primarySoft"} />
             <span className="min-w-0">
               <span
                 className={cn(
@@ -62,7 +54,7 @@ export function Pathways({ active }: { active: "explore" | "discover" }): ReactE
                 Default
               </span>
             )}
-            {!p.to && <Lock className="ml-auto size-3.5 shrink-0 text-muted-foreground" />}
+            {!p.to && <Icon3D icon={Lock} size="xs" tone="neutral" className="ml-auto" />}
           </>
         );
         const cls = cn(

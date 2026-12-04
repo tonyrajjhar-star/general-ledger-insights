@@ -13,6 +13,7 @@ import {
   Scale,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Icon3D } from "@/components/bankx/Icon3D";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_app/discover_/gl-posting")({
@@ -73,9 +74,7 @@ function GlPostingOverview() {
             <span className="text-foreground">GLPOST01</span>
           </nav>
           <div className="flex items-center gap-4">
-            <span className="flex size-12 items-center justify-center rounded-lg bg-muted">
-              <BookOpen className="size-6 text-primary" />
-            </span>
+            <Icon3D icon={BookOpen} size="xl" tone="primary" />
             <div>
               <h1 className="font-display text-2xl font-semibold uppercase tracking-wide">
                 General Ledger Posting
@@ -99,9 +98,7 @@ function GlPostingOverview() {
                   : "border-border bg-card text-muted-foreground hover:bg-muted",
               )}
             >
-              <span className="flex size-10 items-center justify-center rounded-md bg-muted">
-                <s.icon className="size-5 text-primary" />
-              </span>
+              <Icon3D icon={s.icon} size="md" tone={section === s.id ? "primary" : "primarySoft"} />
               {s.label}
             </button>
           ))}
@@ -155,9 +152,7 @@ function Card({
   return (
     <section className="rounded-lg border border-border bg-card p-4">
       <h2 className="mb-3 flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">
-        <span className="flex size-8 items-center justify-center rounded-md bg-muted">
-          <Icon className="size-4 text-primary" />
-        </span>
+        <Icon3D icon={Icon} size="sm" tone="primarySoft" />
         {title}
       </h2>
       {children}
