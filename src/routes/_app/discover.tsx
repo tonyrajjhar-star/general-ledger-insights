@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import {
+  ArrowLeft,
   ArrowRight,
   Database,
   FileText,
@@ -106,6 +107,7 @@ function Discover() {
   const [status, setStatus] = useState<Status>("idle");
   const [answer, setAnswer] = useState<AnswerContent | null>(null);
   const [history, setHistory] = useState<Array<ChatEntry>>([]);
+  const [currentQuestion, setCurrentQuestion] = useState(0);
   const [showDetail, setShowDetail] = useState(false);
   const [showEvidence, setShowEvidence] = useState(false);
 
@@ -131,6 +133,7 @@ function Discover() {
     window.setTimeout(() => {
       const nextAnswer = makeAnswer(trimmed, scope);
       setAnswer(nextAnswer);
+      setCurrentQuestion(history.length);
       setHistory((entries) => [...entries, { question: trimmed, response: nextAnswer.summary }]);
       setStatus("answer");
       setQuestion("");
@@ -373,7 +376,11 @@ function Discover() {
                 {history.map((entry, index) => (
                   <li
                     key={`${entry.question}-${index}`}
-                    className="rounded-lg border border-border p-3"
+                    data-active={index === currentQuestion ? "true" : "false"}
+                    className={cn(
+                      "rounded-lg border border-border p-3",
+                      index === currentQuestion && "border-primary",
+                    )}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <p className="text-xs font-semibold text-muted-foreground">
@@ -391,6 +398,40 @@ function Discover() {
                   </li>
                 ))}
               </ol>
+              {history.length > 0 && (
+                <nav
+                  aria-label="Conversation question navigation"
+                  className="mt-4 flex flex-wrap items-center justify-center gap-3"
+                >
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    aria-label="Previous question"
+                    disabled={currentQuestion <= 0}
+                    onClick={() => {
+                      setCurrentQuestion((index) => Math.max(0, index - 1));
+                    }}
+                  >
+                    <ArrowLeft className="size-4" /> Previous
+                  </Button>
+                  <span className="rounded-full border border-border bg-muted px-3 py-1 text-xs font-semibold text-muted-foreground">
+                    {currentQuestion + 1} of {history.length}
+                  </span>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    aria-label="Next question"
+                    disabled={currentQuestion >= history.length - 1}
+                    onClick={() => {
+                      setCurrentQuestion((index) => Math.min(history.length - 1, index + 1));
+                    }}
+                  >
+                    Next <ArrowRight className="size-4" />
+                  </Button>
+                </nav>
+              )}
               <form
                 onSubmit={(event) => {
                   event.preventDefault();
