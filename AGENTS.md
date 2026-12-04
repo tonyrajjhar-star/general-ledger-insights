@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application structure
+
+- Keep application detail and graph views as sibling TanStack leaf routes beneath Discover; use local static sample data and a local graph image so the demo remains shareable without a backend.

@@ -1,0 +1,3 @@
+- [ ] Restore the supplied static BANKX app screens, shell, and theme into the active project.
+- [ ] Add the clickable GLPOST01 overview and its static graph-image subpage.
+- [ ] Verify both navigation steps, route metadata, and the existing routing test; close this roadmap.

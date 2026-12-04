@@ -10,33 +10,106 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppRouteImport } from './routes/_app'
+import { Route as AppDashboardRouteImport } from './routes/_app/dashboard'
+import { Route as AppDiscoverRouteImport } from './routes/_app/discover'
+import { Route as AppMeridianRouteImport } from './routes/_app/meridian'
+import { Route as AppDiscoverGlPostingRouteImport } from './routes/_app/discover_.gl-posting'
+import { Route as AppDiscoverGlPostingGraphRouteImport } from './routes/_app/discover_.gl-posting_.graph'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppRoute = AppRouteImport.update({
+  id: '/_app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppDashboardRoute = AppDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDiscoverRoute = AppDiscoverRouteImport.update({
+  id: '/discover',
+  path: '/discover',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppMeridianRoute = AppMeridianRouteImport.update({
+  id: '/meridian',
+  path: '/meridian',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDiscoverGlPostingRoute = AppDiscoverGlPostingRouteImport.update({
+  id: '/discover_/gl-posting',
+  path: '/discover/gl-posting',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDiscoverGlPostingGraphRoute =
+  AppDiscoverGlPostingGraphRouteImport.update({
+    id: '/discover_/gl-posting_/graph',
+    path: '/discover/gl-posting/graph',
+    getParentRoute: () => AppRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/dashboard': typeof AppDashboardRoute
+  '/discover': typeof AppDiscoverRoute
+  '/meridian': typeof AppMeridianRoute
+  '/discover/gl-posting': typeof AppDiscoverGlPostingRoute
+  '/discover/gl-posting/graph': typeof AppDiscoverGlPostingGraphRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/dashboard': typeof AppDashboardRoute
+  '/discover': typeof AppDiscoverRoute
+  '/meridian': typeof AppMeridianRoute
+  '/discover/gl-posting': typeof AppDiscoverGlPostingRoute
+  '/discover/gl-posting/graph': typeof AppDiscoverGlPostingGraphRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_app': typeof AppRouteWithChildren
+  '/_app/dashboard': typeof AppDashboardRoute
+  '/_app/discover': typeof AppDiscoverRoute
+  '/_app/meridian': typeof AppMeridianRoute
+  '/_app/discover_/gl-posting': typeof AppDiscoverGlPostingRoute
+  '/_app/discover_/gl-posting_/graph': typeof AppDiscoverGlPostingGraphRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/dashboard'
+    | '/discover'
+    | '/meridian'
+    | '/discover/gl-posting'
+    | '/discover/gl-posting/graph'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/dashboard'
+    | '/discover'
+    | '/meridian'
+    | '/discover/gl-posting'
+    | '/discover/gl-posting/graph'
+  id:
+    | '__root__'
+    | '/'
+    | '/_app'
+    | '/_app/dashboard'
+    | '/_app/discover'
+    | '/_app/meridian'
+    | '/_app/discover_/gl-posting'
+    | '/_app/discover_/gl-posting_/graph'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AppRoute: typeof AppRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +121,72 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_app': {
+      id: '/_app'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_app/dashboard': {
+      id: '/_app/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AppDashboardRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/discover': {
+      id: '/_app/discover'
+      path: '/discover'
+      fullPath: '/discover'
+      preLoaderRoute: typeof AppDiscoverRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/meridian': {
+      id: '/_app/meridian'
+      path: '/meridian'
+      fullPath: '/meridian'
+      preLoaderRoute: typeof AppMeridianRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/discover_/gl-posting': {
+      id: '/_app/discover_/gl-posting'
+      path: '/discover/gl-posting'
+      fullPath: '/discover/gl-posting'
+      preLoaderRoute: typeof AppDiscoverGlPostingRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/discover_/gl-posting_/graph': {
+      id: '/_app/discover_/gl-posting_/graph'
+      path: '/discover/gl-posting/graph'
+      fullPath: '/discover/gl-posting/graph'
+      preLoaderRoute: typeof AppDiscoverGlPostingGraphRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
+interface AppRouteChildren {
+  AppDashboardRoute: typeof AppDashboardRoute
+  AppDiscoverRoute: typeof AppDiscoverRoute
+  AppMeridianRoute: typeof AppMeridianRoute
+  AppDiscoverGlPostingRoute: typeof AppDiscoverGlPostingRoute
+  AppDiscoverGlPostingGraphRoute: typeof AppDiscoverGlPostingGraphRoute
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppDashboardRoute: AppDashboardRoute,
+  AppDiscoverRoute: AppDiscoverRoute,
+  AppMeridianRoute: AppMeridianRoute,
+  AppDiscoverGlPostingRoute: AppDiscoverGlPostingRoute,
+  AppDiscoverGlPostingGraphRoute: AppDiscoverGlPostingGraphRoute,
+}
+
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AppRoute: AppRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
