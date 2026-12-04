@@ -189,8 +189,8 @@ function DomainTile({ domain }: { domain: Domain }) {
       aria-label={domain.name}
       className="flex h-full min-h-28 flex-col rounded-xl border border-border bg-linear-to-b from-card to-muted/40 p-3 shadow-[0_1px_0_0_rgb(255_255_255/0.6)_inset,0_6px_14px_-6px_rgb(0_0_0/0.25)] transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_1px_0_0_rgb(255_255_255/0.6)_inset,0_10px_20px_-8px_rgb(0_0_0/0.3)]"
     >
-      <span className="flex size-9 items-center justify-center rounded-lg bg-muted shadow-[inset_0_1px_2px_rgb(0_0_0/0.12)]">
-        <domain.icon className="size-5 text-primary" />
+      <span className="flex size-11 items-center justify-center rounded-lg bg-muted shadow-[inset_0_1px_2px_rgb(0_0_0/0.12)]">
+        <domain.icon className="size-6 text-primary" />
       </span>
       <h3 className="mt-2 text-sm font-semibold">{domain.name}</h3>
       <p className="mt-0.5 line-clamp-2 text-[11px] text-muted-foreground">{domain.description}</p>
