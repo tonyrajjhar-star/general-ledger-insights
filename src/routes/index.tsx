@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, Eye, EyeOff, Loader2, Lock, Mail, Network } from "lucide-react";
+import { ArrowRight, Eye, EyeOff, Loader2, Lock, Mail, Network, Sparkles } from "lucide-react";
 import { Logo } from "@/components/bankx/Logo";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -138,12 +138,19 @@ function Login() {
       </section>
 
       <section className="relative flex items-center justify-center bg-aurora px-6 py-12">
-        <div className="w-full max-w-md rounded-lg border border-border bg-card p-6 shadow-emboss sm:p-8">
+        <div className="login-card w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-emboss sm:p-8">
           <div className="mb-8 lg:hidden">
             <Logo />
           </div>
-          <h2 className="font-display text-3xl font-semibold">Welcome back</h2>
-          <p className="mt-2 text-sm text-muted-foreground">Sign in to BANKX.</p>
+          <div className="login-welcome">
+            <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-primary">
+              <Sparkles className="size-3.5" /> Your connected workspace
+            </span>
+            <h2 className="mt-2 font-display text-4xl font-semibold tracking-tight">
+              Welcome <span className="login-welcome__accent">back</span><span className="text-warning">.</span>
+            </h2>
+            <p className="mt-2 text-sm text-muted-foreground">Sign in to continue to BANKX.</p>
+          </div>
 
           <form
             onSubmit={(event) => {

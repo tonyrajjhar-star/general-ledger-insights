@@ -22,6 +22,22 @@ import {
   Repeat,
   Scale,
   Calculator,
+  House,
+  WalletCards,
+  BadgeCheck,
+  Lightbulb,
+  PieChart,
+  Wallet,
+  Store,
+  Handshake,
+  Ship,
+  Banknote,
+  FileBarChart,
+  Headphones,
+  Send,
+  CreditCard,
+  FileCheck2,
+  ShieldAlert,
 } from "lucide-react";
 
 export type Coverage = "High" | "Medium" | "Low";
@@ -62,12 +78,34 @@ export const USER = {
 export const PORTFOLIOS = ["Retail Banking", "Commercial Banking", "Wealth", "Payments"] as const;
 export type Portfolio = (typeof PORTFOLIOS)[number];
 
+const SUBDOMAIN_ICONS: Record<string, LucideIcon> = {
+  Mortgages: House,
+  "Personal Loans": WalletCards,
+  "Credit Decisioning": BadgeCheck,
+  Advisory: Lightbulb,
+  "Portfolio Management": PieChart,
+  "Cash Management": Wallet,
+  "SME Banking": Store,
+  "Syndicated Loans": Handshake,
+  "Trade Finance": Ship,
+  Payroll: Banknote,
+  "Financial Reporting": FileBarChart,
+  Mobile: Smartphone,
+  "Contact Centre": Headphones,
+  Branch: Building2,
+  "Domestic Payments": Send,
+  "Cross-border": Globe2,
+  Cards: CreditCard,
+  "Regulatory Reporting": FileCheck2,
+  "Operational Risk": ShieldAlert,
+};
+
 const placeholderSubs = (prefix: string, names: Array<string>): Array<Subdomain> =>
   names.map((n) => ({
     id: `${prefix}-${n.toLowerCase().replaceAll(/\W+/gu, "-")}`,
     name: n,
     description: "Knowledge pathway being prepared for this subdomain.",
-    icon: Layers,
+    icon: SUBDOMAIN_ICONS[n] ?? Layers,
   }));
 
 export const DOMAINS: Array<Domain> = [
