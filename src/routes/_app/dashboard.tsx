@@ -147,10 +147,12 @@ function Dashboard() {
 
 function SubdomainChip({ subdomain }: { subdomain: Domain["subdomains"][number] }) {
   const cls =
-    "inline-flex max-w-full items-center gap-1.5 rounded-md border border-border bg-muted px-2 py-1 text-xs font-medium text-foreground transition hover:border-primary/60 hover:bg-primary/10 hover:text-primary";
+    "subdomain-chip inline-flex max-w-full items-center gap-1.5 rounded-md border border-border bg-muted px-2 py-1 text-xs font-medium text-foreground transition hover:border-primary/60 hover:bg-primary/10 hover:text-primary";
   const inner = (
     <>
-      <subdomain.icon className="size-4 shrink-0 text-primary" />
+      <span className="subdomain-chip__icon inline-flex shrink-0 items-center justify-center">
+        <subdomain.icon className="subdomain-chip__glyph size-4 shrink-0 text-primary" />
+      </span>
       <span className="truncate">{subdomain.name}</span>
       {subdomain.to !== undefined && <ArrowUpRight className="size-3.5 shrink-0" />}
     </>
@@ -187,10 +189,11 @@ function DomainTile({ domain }: { domain: Domain }) {
   return (
     <article
       aria-label={domain.name}
-      className="flex h-full min-h-28 flex-col rounded-xl border border-border bg-linear-to-b from-card to-muted/40 p-3 shadow-[0_1px_0_0_rgb(255_255_255/0.6)_inset,0_6px_14px_-6px_rgb(0_0_0/0.25)] transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_1px_0_0_rgb(255_255_255/0.6)_inset,0_10px_20px_-8px_rgb(0_0_0/0.3)]"
+      data-category={domain.category.toLowerCase()}
+      className="domain-tile flex h-full min-h-28 flex-col rounded-xl border border-border bg-linear-to-b from-card to-muted/40 p-3 shadow-[0_1px_0_0_rgb(255_255_255/0.6)_inset,0_6px_14px_-6px_rgb(0_0_0/0.25)] transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_1px_0_0_rgb(255_255_255/0.6)_inset,0_10px_20px_-8px_rgb(0_0_0/0.3)]"
     >
-      <span className="flex size-11 items-center justify-center rounded-lg bg-muted shadow-[inset_0_1px_2px_rgb(0_0_0/0.12)]">
-        <domain.icon className="size-6 text-primary" />
+      <span className="domain-tile__icon flex size-11 items-center justify-center rounded-xl">
+        <domain.icon className="size-6" />
       </span>
       <h3 className="mt-2 text-sm font-semibold">{domain.name}</h3>
       <p className="mt-0.5 line-clamp-2 text-[11px] text-muted-foreground">{domain.description}</p>
